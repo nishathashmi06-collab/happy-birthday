@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Gull 🎂</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body,html{height:100%;font-family:'Poppins',sans-serif;overflow-x:hidden;}
+
+  /* Background video */
+  .background-video{
+    position:fixed;right:0;bottom:0;
+    min-width:100%;min-height:100%;
+    object-fit:cover;
+    z-index:-1;
+    filter:brightness(70%);
+  }
+
+  /* Floating balloons */
+  .float-container{
+    position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;overflow:hidden;z-index:1;
+  }
+  .balloon{
+    position:absolute;bottom:-100px;border-radius:50% 50% 44% 44%;opacity:0.8;animation:floatUp linear infinite;
+  }
+  @keyframes floatUp{
+    0%{transform:translateY(0) rotate(0deg);}
+    50%{transform:translateY(-300px) rotate(15deg);}
+    100%{transform:translateY(-600px) rotate(-10deg);}
+  }
+
+  /* Page layout */
+  .container{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;padding-top:60px;gap:20px;z-index:2;position:relative;}
+
+  /* Main content */
+  .content{color:#fff;text-align:center;width:400px;}
+  h1{font-size:3rem;font-weight:700;margin-bottom:10px;color:#ffaad4;animation:glow 2s ease-in-out infinite alternate;}
+  @keyframes glow{from{ text-shadow:0 0 10px #ff69b4;} to{ text-shadow:0 0 30px #ffaad4,0 0 50px #ff69b4;}}
+  p{font-size:1.3rem;margin-bottom:20px;color:#fff8dc;}
+  .music-btn{padding:10px 20px;border-radius:30px;font-weight:bold;cursor:pointer;border:none;margin-bottom:20px;background: linear-gradient(90deg,#ff9eb5,#ff69b4);color:#fff;transition:0.3s;}
+  .music-btn:hover{transform: scale(1.05); background: linear-gradient(90deg,#ff1493,#ff69b4);}
+
+  /* Birthday Card */
+  .birthday-card{background: linear-gradient(135deg,#ffb6c1,#ffe4e1);border-radius:20px;padding:20px;color:#fff;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,0.2);position:relative;overflow:hidden;margin-bottom:20px;}
+  .birthday-card h3{margin-bottom:10px;font-size:1.8rem;}
+  .birthday-card p{font-size:1.1rem;color:#fff;}
+  .download-btn{margin-top:15px;display:inline-block;padding:8px 16px;border-radius:12px;background:#ff1493;color:#fff;cursor:pointer;font-weight:bold;text-decoration:none;}
+
+  /* Wishes / Mini Chat */
+  .wish-section{background: rgba(255,255,255,0.1);backdrop-filter: blur(10px);padding:20px;border-radius:15px;width:100%;max-width:400px;margin-bottom:20px;}
+  h2{color:#ffb6c1;margin-bottom:10px;}
+  input,textarea,button{width:100%;margin-top:10px;padding:10px;border:none;border-radius:8px;font-size:1rem;}
+  input,textarea{background: rgba(255,255,255,0.9); color:#222;}
+  button{background: linear-gradient(90deg,#ff69b4,#ff1493); color:#fff; font-weight:bold; letter-spacing:0.5px; cursor:pointer; transition:0.3s;}
+  button:hover{transform: scale(1.05); background: linear-gradient(90deg,#ff1493,#ff69b4);}
+  ::placeholder{color:#888;}
+
+  .wish-board{margin-top:20px;text-align:left;max-height:250px;overflow-y:auto;}
+  .wish{
+    background: rgba(255,255,255,0.15);
+    padding:10px;
+    border-radius:10px;
+    margin-bottom:10px;
+    color:#111;
+    font-weight:bold;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    box-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .wish strong{color:#ff1493;}
+  .delete-btn{background:#ff4d6d;color:#fff;border:none;padding:2px 8px;border-radius:5px;cursor:pointer;font-size:0.8rem;}
+  .wish:hover{transform: scale(1.02);}
+
+  /* Side YouTube Video */
+  .side-video{width:300px;border-radius:15px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,0.3);}
+  .side-video iframe{width:100%;height:170px;display:block;}
+
+  /* Confetti */
+  .confetti-piece{
+    position: absolute;
+    width: 10px; height: 10px;
+    background-color: #ff69b4;
+    opacity:0.8;
+    z-index:9999;
+    pointer-events:none;
+  }
+</style>
+</head>
+<body>
+
+<video autoplay muted loop class="background-video">
+  <source src="https://cdn.pixabay.com/vimeo/574339004/birthday-81606.mp4?width=1280&hash=f4cfb08cbcdf0e04c90b1ad94fa8b712c59a181a" type="video/mp4">
+</video>
+
+<audio id="birthdaySong" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/12/22/audio_7b6d3f9dbf.mp3" type="audio/mp3">
+</audio>
+
+<div class="float-container" id="floatContainer"></div>
+
+<div class="container">
+  <div class="content">
+    <h1>🎉 Happy Birthday Gull 🎂</h1>
+    <p>Wishing you a day filled with love, laughter, and joy 💖</p>
+    <button class="music-btn" onclick="toggleMusic()">🎵 Play Music</button>
+
+    <!-- Birthday Card -->
+    <div class="birthday-card" id="birthdayCard">
+      <h3>Happy Birthday Gull!</h3>
+      <p>May your day be filled with happiness, love, and sweet surprises. 💕</p>
+      <a class="download-btn" onclick="downloadCard()">Download Card</a>
+    </div>
+
+    <!-- Wishes / Mini Chat -->
+    <div class="wish-section">
+      <h2>Send Your Wish / Chat ✨</h2>
+      <input type="text" id="name" placeholder="Your Name (optional)">
+      <textarea id="message" rows="3" placeholder="Write your birthday wish or chat message..."></textarea>
+      <button onclick="sendWish()">Send 🎈</button>
+      <button onclick="downloadMessages()" style="background: linear-gradient(90deg,#32ff7e,#18dcff); margin-top:5px;">💾 Download Messages</button>
+      <div class="wish-board" id="wishBoard"></div>
+    </div>
+  </div>
+
+  <!-- Side YouTube Video -->
+  <div class="side-video">
+    <iframe 
+  width="700" 
+  height="400"
+  src="https://www.youtube.com/embed/5u4xTa3LR2U?autoplay=1&loop=1&playlist=5u4xTa3LR2U" 
+  title="Happy Birthday Video" 
+  frameborder="0" 
+  allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" 
+  allowfullscreen>
+</iframe>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script>
+const wishBoard=document.getElementById("wishBoard");
+const song=document.getElementById("birthdaySong");
+let musicPlaying=false;
+
+// Load wishes
+window.onload=function(){
+  const wishes=JSON.parse(localStorage.getItem("birthdayWishes"))||[];
+  wishes.forEach(w=>displayWish(w.name,w.message,w.id));
+  createBalloons(20);
+}
+
+// Send wish / chat
+function sendWish(){
+  const name=document.getElementById("name").value||"Anonymous";
+  const message=document.getElementById("message").value.trim();
+  if(!message){alert("Write something! 🎂");return;}
+  
+  const wishes=JSON.parse(localStorage.getItem("birthdayWishes"))||[];
+  const newWish={name,message,id:Date.now()};
+  wishes.push(newWish);
+  localStorage.setItem("birthdayWishes",JSON.stringify(wishes));
+
+  displayWish(name,message,newWish.id);
+  document.getElementById("message").value="";
+  document.getElementById("name").value="";
+  createConfetti();
+}
+
+// Display wish with delete option
+function displayWish(name,message,id){
+  const div=document.createElement("div");
+  div.classList.add("wish");
+  div.dataset.id=id;
+  div.innerHTML=`<span><strong>${name}:</strong> ${message}</span>`;
+  
+  const delBtn=document.createElement("button");
+  delBtn.textContent="Delete";
+  delBtn.classList.add("delete-btn");
+  delBtn.onclick=function(){
+    deleteWish(div.dataset.id);
+  };
+  
+  div.appendChild(delBtn);
+  wishBoard.prepend(div);
+}
+
+// Delete wish
+function deleteWish(id){
+  let wishes=JSON.parse(localStorage.getItem("birthdayWishes"))||[];
+  wishes=wishes.filter(w=>w.id!=id);
+  localStorage.setItem("birthdayWishes",JSON.stringify(wishes));
+  
+  const div=document.querySelector(`.wish[data-id='${id}']`);
+  if(div) div.remove();
+}
+
+// Download all wishes/messages as a text file
+function downloadMessages(){
+  const wishes = JSON.parse(localStorage.getItem("birthdayWishes")) || [];
+  if(wishes.length === 0){alert("No messages to download!"); return;}
+  
+  let text = "Birthday Wishes / Chat Messages:\n\n";
+  wishes.forEach(w => {
+    text += `${w.name}: ${w.message}\n`;
+  });
+
+  const blob = new Blob([text], {type: "text/plain"});
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = "Birthday_Messages.txt";
+  link.click();
+}
+
+// Toggle music
+function toggleMusic(){
+  const btn=document.querySelector(".music-btn");
+  if(!musicPlaying){song.play(); btn.textContent="⏸️ Pause Music"; musicPlaying=true;}
+  else{song.pause(); btn.textContent="🎵 Play Music"; musicPlaying=false;}
+}
+
+// Create floating balloons
+function createBalloons(count){
+  const container=document.getElementById("floatContainer");
+  for(let i=0;i<count;i++){
+    const balloon=document.createElement("div");
+    balloon.classList.add("balloon");
+    const colors=["#ff6ea8","#ffd166","#8ec5ff","#c6ffdd","#ff9aa2"];
+    balloon.style.background=colors[Math.floor(Math.random()*colors.length)];
+    balloon.style.left=Math.random()*100+"%";
+    balloon.style.animationDuration=(Math.random()*5+5)+"s";
+    balloon.style.width=(Math.random()*30+30)+"px";
+    balloon.style.height=(Math.random()*40+50)+"px";
+    container.appendChild(balloon);
+  }
+}
+
+// Confetti
+function createConfetti(){
+  for(let i=0;i<100;i++){
+    const confetti=document.createElement("div");
+    confetti.classList.add("confetti-piece");
+    confetti.style.left=Math.random()*window.innerWidth+"px";
+    confetti.style.top=Math.random()*window.innerHeight+"px";
+    confetti.style.backgroundColor=['#ff69b4','#ffdd59','#ff9ff3','#32ff7e','#18dcff'][Math.floor(Math.random()*5)];
+    document.body.appendChild(confetti);
+    setTimeout(()=>confetti.remove(),2000);
+  }
+}
+
+// Download birthday card
+function downloadCard(){
+  const card=document.getElementById("birthdayCard");
+  html2canvas(card).then(canvas=>{
+    const link=document.createElement("a");
+    link.download="Gull-Birthday-Card.png";
+    link.href=canvas.toDataURL();
+    link.click();
+  });
+}
+</script>
+</body>
+</html>
